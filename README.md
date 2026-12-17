@@ -2,7 +2,7 @@
 
 Sample collections for trying the Bruno plugin in a local Backstage app. Nothing here is a real API.
 
-Repository: https://github.com/devsi-bruno/bruno-backstage-sample
+Repository: https://github.com/devsisingh/bruno-backstage-sample
 
 ## What is in here
 
@@ -10,6 +10,10 @@ Repository: https://github.com/devsi-bruno/bruno-backstage-sample
 | --- | --- |
 | `collections/Notes API` | OpenCollection. The folder contains `opencollection.yml`. The space in the name checks `%20` URLs. |
 | `collections/tasks-api` | Bruno collection. The folder contains `bruno.json`. |
+| `collections/Users API` | OpenCollection with two requests. The space in the name checks `%20` URLs. |
+| `collections/orders-api` | Bruno collection with two `.bru` requests. |
+| `collections/health-api` | Small OpenCollection with one request. |
+| `collections/Billing API` | OpenCollection with a nested `invoices` folder. |
 | `collections/no-manifest` | A folder with no manifest. The wizard should report that no yml file was found. |
 | `collections` | The parent folder. It also has no manifest, so it should show the same error. |
 | `catalog/bruno.yaml` | Catalog file. Paste its blob URL into `catalog.locations`. |
@@ -23,19 +27,33 @@ Backstage must be running with `GITHUB_TOKEN` set, and you must be signed in wit
 OpenCollection (found):
 
 ```
-https://github.com/devsi-bruno/bruno-backstage-sample/tree/main/collections/Notes%20API
+https://github.com/devsisingh/bruno-backstage-sample/tree/main/collections/Notes%20API
 ```
 
 bruno.json (found):
 
 ```
-https://github.com/devsi-bruno/bruno-backstage-sample/tree/main/collections/tasks-api
+https://github.com/devsisingh/bruno-backstage-sample/tree/main/collections/tasks-api
+```
+
+More OpenCollection folders:
+
+```
+https://github.com/devsisingh/bruno-backstage-sample/tree/main/collections/Users%20API
+https://github.com/devsisingh/bruno-backstage-sample/tree/main/collections/health-api
+https://github.com/devsisingh/bruno-backstage-sample/tree/main/collections/Billing%20API
+```
+
+Another bruno.json folder:
+
+```
+https://github.com/devsisingh/bruno-backstage-sample/tree/main/collections/orders-api
 ```
 
 No manifest (error, Next stays disabled):
 
 ```
-https://github.com/devsi-bruno/bruno-backstage-sample/tree/main/collections/no-manifest
+https://github.com/devsisingh/bruno-backstage-sample/tree/main/collections/no-manifest
 ```
 
 ## Catalog file in app-config
@@ -44,12 +62,12 @@ Add this under `catalog.locations`, then restart the backend. The target ends at
 
 ```yaml
 - type: url
-  target: https://github.com/devsi-bruno/bruno-backstage-sample/blob/main/catalog/bruno.yaml
+  target: https://github.com/devsisingh/bruno-backstage-sample/blob/main/catalog/bruno.yaml
   rules:
     - allow: [Bruno]
 ```
 
-`sample-notes-api` and `sample-tasks-api` should appear. They come from the file, so they have no Edit or Delete buttons.
+`sample-notes-api`, `sample-tasks-api`, `sample-users-api`, `sample-orders-api`, `sample-health-api`, and `sample-billing-api` should appear. They come from the file, so they have no Edit or Delete buttons.
 
 `partOf` on the Notes entity points at `api:default/github-rest-api`, which the demo catalog already includes.
 

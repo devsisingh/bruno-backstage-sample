@@ -1,0 +1,6 @@
+{
+  "version": "1",
+  "name": "Orders API",
+  "type": "collection",
+  "description": "Sample bruno.json collection with more than one request."
+}
